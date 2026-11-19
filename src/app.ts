@@ -1,8 +1,7 @@
 import Fastify, { type FastifyInstance } from "fastify";
+import type { Env } from "./config/env.js";
 
-type Environment = "development" | "production" | "test";
-
-const envToLogger: Record<Environment, boolean | object> = {
+const envToLogger: Record<Env["NODE_ENV"], boolean | object> = {
   development: {
     transport: {
       target: "pino-pretty",
@@ -17,9 +16,9 @@ const envToLogger: Record<Environment, boolean | object> = {
   test: false,
 };
 
-export function buildFastify(): FastifyInstance {
+export function buildFastify(env: Env): FastifyInstance {
   const fastify = Fastify({
-    logger: envToLogger[process.env.NODE_ENV as Environment] ?? true,
+    logger: envToLogger[env.NODE_ENV],
   });
 
   fastify.get("/health", async () => {

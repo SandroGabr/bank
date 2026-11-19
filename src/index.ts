@@ -1,6 +1,7 @@
 import { buildFastify } from "./app.js";
+import { env } from "./config/env.js";
 
-const fastify = buildFastify();
+const fastify = buildFastify(env);
 
 let isShuttingDown = false;
 
@@ -42,7 +43,7 @@ process.on("SIGTERM", () => shutdown("SIGTERM"));
 
 // Start the server.
 const start = async () => {
-  await fastify.listen({ port: 3000, host: "0.0.0.0" });
+  await fastify.listen({ port: env.PORT, host: env.HOST });
 };
 
 start().catch((err) => {
