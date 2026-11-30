@@ -1,0 +1,20 @@
+services:
+  db:
+    image: postgres:18.7
+    environment:
+      POSTGRES_USER: application_master
+      POSTGRES_PASSWORD: test
+      POSTGRES_DB: bank
+    ports:
+      - "127.0.0.1:5435:5432" # local development only, do not expose the db on all interfaces
+    volumes:
+      - postgres_data_bank:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U application_master -d bank"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+volumes:
+  postgres_data_bank:
