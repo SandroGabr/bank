@@ -11,7 +11,9 @@ const prismaPlugin: FastifyPluginAsync<PrismaPluginOptions> = async (
   fastify,
   options,
 ) => {
-  const adapter = new PrismaPg({ connectionString: options.databaseUrl });
+  const adapter = new PrismaPg({
+    connectionString: options.databaseUrl,
+  });
   const prisma = new PrismaClient({ adapter });
   fastify.decorate("prisma", prisma);
   try {

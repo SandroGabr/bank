@@ -1,6 +1,7 @@
 import Fastify, { type FastifyInstance } from "fastify";
 import type { Env } from "./config/env.js";
 import prismaPlugin from "./plugins/prisma.js";
+import healthPlugin from "./routes/health.js";
 
 const envToLogger: Record<Env["NODE_ENV"], boolean | object> = {
   development: {
@@ -26,9 +27,6 @@ export function buildFastify(env: Env): FastifyInstance {
     databaseUrl: env.DATABASE_URL,
   });
 
-  fastify.get("/health", async () => {
-    return { status: "ok" };
-  });
-
+  fastify.register(healthPlugin);
   return fastify;
 }
