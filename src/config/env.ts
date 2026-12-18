@@ -21,4 +21,4 @@ if (!result.success) {
 
 export const env = result.data;
 
-console.log("Environment variables loaded successfully");
+console.log("Environment variables loaded successfullyy");
